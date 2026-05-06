@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+'use strict';
+
+const { runBuild, parseArgs } = require('../src/index');
+
+runBuild(parseArgs(process.argv.slice(2))).catch((error) => {
+  console.error(error && error.name === 'StopError' ? error.message : error);
+  process.exitCode = 1;
+});

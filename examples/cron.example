@@ -1,0 +1,4 @@
+# Generic daily cron example.
+# Adjust the project path for your environment.
+
+15 5 * * * cd /path/to/japan-holiday-ics && npm run generate >/dev/null 2>&1

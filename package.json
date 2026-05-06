@@ -1,0 +1,19 @@
+{
+  "name": "japan-holiday-ics",
+  "version": "0.1.0",
+  "description": "Japanese holiday ICS generator based on Cabinet Office CSV data",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "bin": {
+    "japan-holiday-ics": "./bin/japan-holiday-ics"
+  },
+  "scripts": {
+    "generate": "node ./bin/japan-holiday-ics --out-dir dist",
+    "check": "node --check src/index.js && node --check bin/japan-holiday-ics && node --test",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
