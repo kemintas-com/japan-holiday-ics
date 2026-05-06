@@ -48,6 +48,17 @@ Available options:
 --calendar-name <name>   ICS calendar name. Default: Japan Holidays
 ```
 
+## Public Calendar
+
+A generated public calendar is available here:
+
+```text
+https://kemintas.com/japan-holidays/japan-holidays.ics
+webcal://kemintas.com/japan-holidays/japan-holidays.ics
+```
+
+This hosted calendar is provided as a generated output of this project. The generator itself does not depend on this URL.
+
 ## Output Files
 
 `japan-holidays.ics` contains all-day holiday events suitable for calendar subscription.
@@ -72,6 +83,12 @@ Available options:
 This tool uses the official Cabinet Office CSV for Japanese public holidays as the primary data source.
 
 CSV data always takes precedence over estimated holiday rules.
+
+## Why
+
+Many Japanese holiday calendars are outdated, incomplete, or unavailable via stable ICS/webcal URLs.
+
+This project aims to provide a lightweight and reproducible generator based on Cabinet Office CSV data, with estimated future holidays clearly separated from official CSV entries.
 
 ## Future Holiday Estimation
 
