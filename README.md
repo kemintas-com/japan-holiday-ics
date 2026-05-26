@@ -9,7 +9,7 @@ Japanese holiday ICS generator based on CSV data published by the Cabinet Office
 - Generates iCalendar `.ics` files for Japanese public holidays
   - 日本の祝日を iCalendar `.ics` ファイルとして生成します
 - Uses CSV data published by the Cabinet Office as the primary source
-  - 内閣府の公開するCSVを主なデータソースとして使用します
+  - 内閣府が公開するCSVを主なデータソースとして使用します
 - Adds estimated future holidays when CSV data is not yet available
   - CSV未掲載の将来年について、祝日法の規則にもとづくみなし祝日を追加できます
 - Supports substitute holidays
@@ -63,7 +63,7 @@ Available options:
 ```text
 --out-dir <dir>          出力ディレクトリ。デフォルト: dist
 --estimate-years <n>     CSV最終年の翌年から何年分をみなし生成するか。デフォルト: 10
---csv-url <url>          内閣府の公開するCSVのURL。デフォルトでは内蔵の公式URLを使用
+--csv-url <url>          内閣府が公開するCSVのURL。デフォルトでは内蔵の公式URLを使用
 --csv-file <path>        ダウンロードせず、ローカルCSVファイルを読み込む
 --calendar-name <name>   ICSカレンダー名。デフォルト: Japan Holidays
 ```
@@ -110,7 +110,7 @@ This hosted calendar is provided as a generated output of this project. The gene
 
 This tool uses the official Japanese public holiday CSV published by the Cabinet Office as the primary data source.
 
-このツールは、日本の祝日の公式データとして内閣府の公開するCSVを主なデータソースにします。
+このツールは、日本の祝日の公式データとして内閣府が公開するCSVを主なデータソースにします。
 
 CSV data always takes precedence over estimated holiday rules.
 
@@ -124,7 +124,7 @@ Many Japanese holiday calendars are outdated, incomplete, or unavailable via sta
 
 This project aims to provide a lightweight and reproducible generator based on CSV data published by the Cabinet Office, with estimated future holidays clearly separated from official CSV entries.
 
-このプロジェクトは、内閣府の公開するCSVにもとづく軽量で再現可能な生成ツールを提供し、公式CSVの祝日と将来のみなし祝日を明確に区別することを目的としています。
+このプロジェクトは、内閣府が公開するCSVにもとづく軽量で再現可能な生成ツールを提供し、公式CSVの祝日と将来のみなし祝日を明確に区別することを目的としています。
 
 ## Future Holiday Estimation / 将来祝日のみなし生成
 
