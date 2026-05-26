@@ -119,10 +119,12 @@ function nthWeekdayOfMonth(year, month, weekday, nth) {
 }
 
 function getVernalEquinoxDay(year) {
+  // Formula published by the National Astronomical Observatory of Japan for 1980-2099.
   return Math.floor(20.8431 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
 }
 
 function getAutumnalEquinoxDay(year) {
+  // Formula published by the National Astronomical Observatory of Japan for 1980-2099.
   return Math.floor(23.2488 + 0.242194 * (year - 1980) - Math.floor((year - 1980) / 4));
 }
 
@@ -216,6 +218,7 @@ function addEstimatedHolidays(rows, years) {
     }
   }
 
+  // Substitute holidays are assigned to the first non-holiday after a Sunday holiday.
   for (const row of [...holidaysByDate.values()].sort((a, b) => a.date - b.date)) {
     if (!isEstimatedRangeDate(row.date, startYear, endYear) || row.date.getUTCDay() !== 0) {
       continue;
@@ -238,6 +241,7 @@ function addEstimatedHolidays(rows, years) {
     }
   }
 
+  // Citizen's holidays are weekdays sandwiched between two national holidays.
   for (let year = startYear; year <= endYear; year += 1) {
     let cursor = new Date(Date.UTC(year, 0, 2));
     const end = new Date(Date.UTC(year, 11, 30));
@@ -293,6 +297,8 @@ function getSubstituteSource(row, holidaysByDate) {
   }
 
   let cursor = addDays(row.date, -1);
+  // Official CSV rows named "休日" can mean either a substitute holiday or a citizen's holiday.
+  // Looking backward across a holiday run identifies the Sunday holiday that caused substitution.
   while (holidaysByDate.has(formatDate(cursor))) {
     const holiday = holidaysByDate.get(formatDate(cursor));
     if (cursor.getUTCDay() === 0 && holiday.name !== '休日') {
@@ -357,6 +363,7 @@ function escapeIcsText(value) {
 }
 
 function foldIcsLine(line) {
+  // RFC 5545 lines are limited to 75 octets. Count UTF-8 bytes, not JS string length.
   const chars = [...line];
   const lines = [];
   let current = '';
