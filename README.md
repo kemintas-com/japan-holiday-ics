@@ -16,7 +16,7 @@ Japanese holiday ICS generator based on CSV data published by the Cabinet Office
 
 ### 日本語
 
-- 日本の祝日を iCalendar `.ics` ファイルとして生成します。
+- 日本の祝日をiCalendar `.ics`ファイルとして生成します。
 - 内閣府が公開するCSVを主なデータソースとして使用します。
 - CSV未掲載の将来年について、祝日法の規則にもとづくみなし祝日を追加できます。
 - 振替休日と国民の休日に対応しています。
@@ -69,7 +69,7 @@ Available options:
 npm run generate
 ```
 
-生成ファイルはデフォルトで `dist/` に出力されます:
+生成ファイルはデフォルトで`dist/`に出力されます:
 
 ```text
 dist/japan-holidays.ics
@@ -121,9 +121,9 @@ The generator itself does not depend on these URLs.
 
 ### 日本語
 
-`japan-holidays.ics` には、カレンダー購読に適した終日予定の祝日イベントが含まれます。
+`japan-holidays.ics`には、カレンダー購読に適した終日予定の祝日イベントが含まれます。
 
-`meta.json` には生成メタデータが含まれます:
+`meta.json`には生成メタデータが含まれます:
 
 ```json
 {
@@ -180,7 +180,7 @@ CSV entries named `休日` are displayed as `国民の休日` unless they are de
 公式CSVデータが利用可能になった場合は、公式CSVの内容が優先されます。
 
 振替休日と国民の休日は、公式祝日とみなし祝日を合わせた一覧から計算されます。
-CSV上の名称が `休日` の項目は、振替休日として検出されない限り `国民の休日` として表示されます。
+CSV上の名称が`休日`の項目は、振替休日として検出されない限り`国民の休日`として表示されます。
 
 ## Development / 開発
 
@@ -198,4 +198,4 @@ Please use GitHub Issues for questions, bug reports, and feature requests.
 
 ### 日本語
 
-質問、バグ報告、機能要望は GitHub Issues を利用してください。
+質問、バグ報告、機能要望はGitHub Issuesを利用してください。
