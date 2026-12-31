@@ -75,6 +75,8 @@ function parseDate(value) {
   const year = Number.parseInt(match[1], 10);
   const month = Number.parseInt(match[2], 10);
   const day = Number.parseInt(match[3], 10);
+  // UTC keeps calendar dates independent of the host time zone. Check all three
+  // parts because Date normalizes impossible dates into a different month.
   const date = new Date(Date.UTC(year, month - 1, day));
   if (
     date.getUTCFullYear() !== year ||
@@ -208,6 +210,7 @@ function addEstimatedHolidays(rows, years) {
 
   const startYear = getMaxHolidayYear(rows) + 1;
   const endYear = startYear + estimateYears - 1;
+  // Seed the map with official dates. Estimates may only fill unused keys.
   const holidaysByDate = new Map(rows.map((row) => [row.dateKey, row]));
 
   for (let year = startYear; year <= endYear; year += 1) {
@@ -249,8 +252,18 @@ function addEstimatedHolidays(rows, years) {
       const dateKey = formatDate(cursor);
       const previousKey = formatDate(addDays(cursor, -1));
       const nextKey = formatDate(addDays(cursor, 1));
-      if (!holidaysByDate.has(dateKey) && holidaysByDate.has(previousKey) && holidaysByDate.has(nextKey)) {
-        const citizen = createHolidayRow(year, cursor.getUTCMonth() + 1, cursor.getUTCDate(), '休日', 'estimated');
+      if (
+        !holidaysByDate.has(dateKey) &&
+        holidaysByDate.has(previousKey) &&
+        holidaysByDate.has(nextKey)
+      ) {
+        const citizen = createHolidayRow(
+          year,
+          cursor.getUTCMonth() + 1,
+          cursor.getUTCDate(),
+          '休日',
+          'estimated'
+        );
         holidaysByDate.set(citizen.dateKey, citizen);
       }
       cursor = addDays(cursor, 1);
@@ -374,6 +387,7 @@ function foldIcsLine(line) {
     if (currentBytes + bytes > 75) {
       lines.push(current);
       current = ` ${char}`;
+      // The continuation space counts toward the next line’s byte limit.
       currentBytes = 1 + bytes;
     } else {
       current += char;
@@ -386,6 +400,7 @@ function foldIcsLine(line) {
 }
 
 function createEvent(row) {
+  // An all-day event ends at the exclusive start of the following date.
   const endDate = addDays(row.date, 1);
   const description = row.isSubstitute && row.substituteSource
     ? `振替元: ${row.substituteSource.dateKey} ${row.substituteSource.name}`
@@ -433,8 +448,16 @@ async function buildCalendar(options = {}) {
   const csvText = normalizedOptions.input
     ? await readHolidayCsv(String(normalizedOptions.input))
     : await fetchHolidayCsv(String(normalizedOptions.url));
-  const sourceRows = addEstimatedHolidays(parseHolidayCsv(csvText), normalizedOptions['estimate-years']);
-  const rows = filterByDateRange(annotateHolidays(sourceRows), normalizedOptions.from, normalizedOptions.to);
+  // Classify before filtering. A substitute can refer to a Sunday outside the requested range.
+  const sourceRows = addEstimatedHolidays(
+    parseHolidayCsv(csvText),
+    normalizedOptions['estimate-years']
+  );
+  const rows = filterByDateRange(
+    annotateHolidays(sourceRows),
+    normalizedOptions.from,
+    normalizedOptions.to
+  );
   return {
     ics: createIcs(rows, normalizedOptions),
     rows,

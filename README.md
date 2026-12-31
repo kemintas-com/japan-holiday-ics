@@ -20,69 +20,50 @@ Japanese holiday ICS generator based on CSV data published by the Cabinet Office
 
 ## Installation / インストール
 
+Use Node.js 20 or later and npm. Run these commands from the project directory.
+
+Node.js 20以上とnpmを使用し、プロジェクトのディレクトリで実行します。
+
 ```bash
 npm install
 ```
 
 ## Usage / 使い方
 
-Generate the calendar files:
+Generate the calendar from the Cabinet Office CSV. To subscribe without running the generator, see [Public Calendar](#public-calendar--公開カレンダー).
+
+内閣府のCSVからカレンダーを生成します。生成せずに購読する場合は[公開カレンダー](#public-calendar--公開カレンダー)をご覧ください。
 
 ```bash
 npm run generate
 ```
 
-Generated files are written to `dist/` by default:
+The default output files are listed below.
+
+既定では次の2ファイルが生成されます。
 
 ```text
 dist/japan-holidays.ics
 dist/meta.json
 ```
 
-You can also run the CLI directly:
+### CLI options / CLIオプション
+
+Run the CLI directly to choose the output directory and the number of years to estimate.
+
+CLIで出力先とみなし生成する年数を指定できます。
 
 ```bash
 node ./bin/japan-holiday-ics --out-dir dist --estimate-years 10
 ```
 
-Available options:
-
-```text
---out-dir <dir>          Output directory. Default: dist
---estimate-years <n>     Number of future years to estimate after the latest CSV year. Default: 10
---csv-url <url>          CSV URL published by the Cabinet Office. Uses the built-in official URL by default
---csv-file <path>        Read a local CSV file instead of downloading one
---calendar-name <name>   ICS calendar name. Default: Japan Holidays
-```
-
-カレンダーファイルを生成します:
-
-```bash
-npm run generate
-```
-
-生成ファイルはデフォルトで`dist/`に出力されます:
-
-```text
-dist/japan-holidays.ics
-dist/meta.json
-```
-
-CLIを直接実行することもできます:
-
-```bash
-node ./bin/japan-holiday-ics --out-dir dist --estimate-years 10
-```
-
-利用可能なオプション:
-
-```text
---out-dir <dir>          出力ディレクトリ。デフォルト: dist
---estimate-years <n>     CSV最終年の翌年から何年分をみなし生成するか。デフォルト: 10
---csv-url <url>          内閣府が公開するCSVのURL。デフォルトでは内蔵の公式URLを使用
---csv-file <path>        ダウンロードせず、ローカルCSVファイルを読み込む
---calendar-name <name>   ICSカレンダー名。デフォルト: Japan Holidays
-```
+| Option / オプション | Purpose / 用途 | Default / 既定値 |
+| --- | --- | --- |
+| `--out-dir <dir>` | Output directory / 出力ディレクトリ | `dist` |
+| `--estimate-years <n>` | Years to estimate after the last CSV year / CSV最終年の翌年からみなし生成する年数 | `10` |
+| `--csv-url <url>` | Cabinet Office CSV URL / 内閣府CSVのURL | Built-in official URL / 内蔵の公式URL |
+| `--csv-file <path>` | Read a local CSV without downloading / ダウンロードせずローカルCSVを使用 | Download / ダウンロード |
+| `--calendar-name <name>` | ICS calendar name / カレンダー名 | `Japan Holidays` |
 
 ## Public Calendar / 公開カレンダー
 
