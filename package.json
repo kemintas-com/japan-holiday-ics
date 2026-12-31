@@ -1,6 +1,6 @@
 {
   "name": "japan-holiday-ics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Japanese holiday ICS generator based on Cabinet Office CSV data",
   "license": "MIT",
   "type": "commonjs",
